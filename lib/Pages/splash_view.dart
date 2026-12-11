@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../core/constants/app_colors.dart';
 import 'onboarding_view.dart';
 
 class SplashView extends StatefulWidget {
@@ -34,22 +35,13 @@ class _SplashViewState extends State<SplashView> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // APP ICON
-            const Icon(
-              Icons.connect_without_contact,
-              size: 120,
-              color: Color.fromARGB(255, 22, 83, 46),
-            ),
-
-            const SizedBox(height: 24),
-
             // APP NAME
             const Text(
               'SkillLink',
               style: TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.bold,
-                color: Color.fromARGB(255, 22, 83, 46),
+                color: AppColors.primary,
               ),
             ),
 

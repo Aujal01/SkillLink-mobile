@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../core/constants/app_colors.dart';
 import 'login_view.dart';
 import 'dashboard_view.dart';
 
@@ -10,11 +11,9 @@ class SignupView extends StatefulWidget {
 }
 
 class _SignupViewState extends State<SignupView> {
-  bool showPassword = false;
-  bool showConfirmPassword = false;
   bool isServiceProvider = false;
 
-  final Color mainColor = const Color.fromARGB(255, 22, 83, 46);
+  final Color mainColor = AppColors.primary;
 
   @override
   Widget build(BuildContext context) {
@@ -43,10 +42,9 @@ class _SignupViewState extends State<SignupView> {
             const SizedBox(height: 24),
 
             // NAME FIELD
-            TextField(
-              decoration: const InputDecoration(
+            const TextField(
+              decoration: InputDecoration(
                 labelText: 'Full Name',
-                prefixIcon: Icon(Icons.person_outline),
                 border: OutlineInputBorder(),
               ),
             ),
@@ -54,10 +52,9 @@ class _SignupViewState extends State<SignupView> {
             const SizedBox(height: 16),
 
             // EMAIL FIELD
-            TextField(
-              decoration: const InputDecoration(
+            const TextField(
+              decoration: InputDecoration(
                 labelText: 'Email Address',
-                prefixIcon: Icon(Icons.email_outlined),
                 border: OutlineInputBorder(),
               ),
             ),
@@ -65,46 +62,22 @@ class _SignupViewState extends State<SignupView> {
             const SizedBox(height: 16),
 
             // PASSWORD FIELD
-            TextField(
-              obscureText: !showPassword,
+            const TextField(
+              obscureText: true,
               decoration: InputDecoration(
                 labelText: 'Password',
-                prefixIcon: const Icon(Icons.lock_outline),
-                suffixIcon: IconButton(
-                  icon: Icon(
-                    showPassword ? Icons.visibility_off : Icons.visibility,
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      showPassword = !showPassword;
-                    });
-                  },
-                ),
-                border: const OutlineInputBorder(),
+                border: OutlineInputBorder(),
               ),
             ),
 
             const SizedBox(height: 16),
 
             // CONFIRM PASSWORD FIELD
-            TextField(
-              obscureText: !showConfirmPassword,
+            const TextField(
+              obscureText: true,
               decoration: InputDecoration(
                 labelText: 'Confirm Password',
-                prefixIcon: const Icon(Icons.lock_outline),
-                suffixIcon: IconButton(
-                  icon: Icon(
-                    showConfirmPassword
-                        ? Icons.visibility_off
-                        : Icons.visibility,
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      showConfirmPassword = !showConfirmPassword;
-                    });
-                  },
-                ),
-                border: const OutlineInputBorder(),
+                border: OutlineInputBorder(),
               ),
             ),
 

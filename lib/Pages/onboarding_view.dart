@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../core/constants/app_colors.dart';
 import 'login_view.dart';
 
 class OnboardingView extends StatefulWidget {
@@ -12,7 +13,7 @@ class _OnboardingViewState extends State<OnboardingView> {
   PageController controller = PageController();
   int currentPage = 0;
 
-  final Color mainColor = const Color.fromARGB(255, 22, 83, 46);
+  final Color mainColor = AppColors.primary;
 
   // Onboarding content
   final List<String> titles = [
@@ -25,12 +26,6 @@ class _OnboardingViewState extends State<OnboardingView> {
     'Find tutors, movers, cleaners, and helpers in your campus and neighborhood.',
     'Connect with trusted local residents and service providers available nearby.',
     'Enjoy transparent pricing and verified reviews from our community members.',
-  ];
-
-  final List<IconData> icons = [
-    Icons.explore,
-    Icons.people,
-    Icons.rate_review,
   ];
 
   @override
@@ -56,12 +51,6 @@ class _OnboardingViewState extends State<OnboardingView> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          icons[index],
-                          size: 120,
-                          color: mainColor,
-                        ),
-                        const SizedBox(height: 40),
                         Text(
                           titles[index],
                           textAlign: TextAlign.center,

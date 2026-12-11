@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'splash_view.dart';
+import 'Pages/splash_view.dart';
+import 'core/constants/app_colors.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -12,7 +13,7 @@ class App extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: false,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color.fromARGB(255, 22, 83, 46),
+          seedColor: AppColors.primary,
         ),
         scaffoldBackgroundColor: Colors.white,
       ),

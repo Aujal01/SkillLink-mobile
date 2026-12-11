@@ -26,6 +26,7 @@ class _DiscoveryView extends StatelessWidget {
     final viewModel = context.watch<GigDiscoveryViewModel>();
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(title: const Text('Discover services')),
       body: Column(
         children: [
@@ -33,7 +34,6 @@ class _DiscoveryView extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: TextField(
               decoration: const InputDecoration(
-                prefixIcon: Icon(Icons.search),
                 hintText: 'Search services or locations',
                 border: OutlineInputBorder(),
               ),

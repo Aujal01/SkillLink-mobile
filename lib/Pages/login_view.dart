@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../core/constants/app_colors.dart';
 import 'signup_view.dart';
 import 'dashboard_view.dart';
 
@@ -10,8 +11,6 @@ class LoginView extends StatefulWidget {
 }
 
 class _LoginViewState extends State<LoginView> {
-  // Variables
-  bool showPassword = false;
   bool isServiceProvider = false;
 
   @override
@@ -40,7 +39,7 @@ class _LoginViewState extends State<LoginView> {
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.bold,
-                    color: Color.fromARGB(255, 22, 83, 46),
+                    color: AppColors.primary,
                   ),
                 ),
 
@@ -65,7 +64,6 @@ class _LoginViewState extends State<LoginView> {
                 const TextField(
                   decoration: InputDecoration(
                     labelText: 'Email Address',
-                    prefixIcon: Icon(Icons.email_outlined),
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -73,31 +71,20 @@ class _LoginViewState extends State<LoginView> {
                 const SizedBox(height: 15),
 
                 // PASSWORD FIELD
-                TextField(
-                  obscureText: !showPassword,
+                const TextField(
+                  obscureText: true,
                   decoration: InputDecoration(
                     labelText: 'Password',
-                    prefixIcon: const Icon(Icons.lock_outline),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        showPassword ? Icons.visibility : Icons.visibility_off,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          showPassword = !showPassword;
-                        });
-                      },
-                    ),
-                    border: const OutlineInputBorder(),
+                    border: OutlineInputBorder(),
                   ),
                 ),
 
                 // FORGOT PASSWORD
-                Align(
+                const Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
-                    onPressed: () {},
-                    child: const Text('Forgot Password?'),
+                    onPressed: null,
+                    child: Text('Forgot Password?'),
                   ),
                 ),
 
@@ -135,9 +122,9 @@ class _LoginViewState extends State<LoginView> {
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: isServiceProvider
                                     ? Colors.white
-                                    : const Color.fromARGB(255, 22, 83, 46),
+                                    : AppColors.primary,
                                 foregroundColor: isServiceProvider
-                                    ? const Color.fromARGB(255, 22, 83, 46)
+                                    ? AppColors.primary
                                     : Colors.white,
                               ),
                               child: const Text('Find a Service'),
@@ -156,11 +143,11 @@ class _LoginViewState extends State<LoginView> {
                               },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: isServiceProvider
-                                    ? const Color.fromARGB(255, 22, 83, 46)
+                                    ? AppColors.primary
                                     : Colors.white,
                                 foregroundColor: isServiceProvider
                                     ? Colors.white
-                                    : const Color.fromARGB(255, 22, 83, 46),
+                                    : AppColors.primary,
                               ),
                               child: const Text('Offer a Service'),
                             ),
@@ -176,7 +163,7 @@ class _LoginViewState extends State<LoginView> {
                             ? 'Logging in as Service Provider'
                             : 'Logging in as Resident / Requester',
                         style: const TextStyle(
-                          color: Color.fromARGB(255, 22, 83, 46),
+                          color: AppColors.primary,
                           fontSize: 13,
                         ),
                       ),
@@ -199,7 +186,7 @@ class _LoginViewState extends State<LoginView> {
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color.fromARGB(255, 22, 83, 46),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                     ),
                     child: const Text('Sign In'),
@@ -209,12 +196,11 @@ class _LoginViewState extends State<LoginView> {
                 const SizedBox(height: 15),
 
                 // GOOGLE BUTTON
-                SizedBox(
+                const SizedBox(
                   height: 50,
-                  child: OutlinedButton.icon(
-                    onPressed: () {},
-                    icon: const Icon(Icons.g_mobiledata, size: 28),
-                    label: const Text('Continue with Google'),
+                  child: OutlinedButton(
+                    onPressed: null,
+                    child: Text('Continue with Google'),
                   ),
                 ),
 
@@ -237,7 +223,7 @@ class _LoginViewState extends State<LoginView> {
                       child: const Text(
                         'Sign Up',
                         style: TextStyle(
-                          color: Color.fromARGB(255, 22, 83, 46),
+                          color: AppColors.primary,
                           fontWeight: FontWeight.bold,
                         ),
                       ),

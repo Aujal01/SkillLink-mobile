@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/user_model.dart';
@@ -35,23 +35,6 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // APP LOGO
-                  Container(
-                    width: 58,
-                    height: 58,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF2563EB),
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                    child: const Icon(
-                      Icons.link,
-                      color: Colors.white,
-                      size: 32,
-                    ),
-                  ),
-
-                  const SizedBox(height: 28),
-
                   // TITLE
                   const Text(
                     'Skills that bring us closer.',
@@ -84,12 +67,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       ButtonSegment(
                         value: UserRole.client,
                         label: Text('Client'),
-                        icon: Icon(Icons.search),
                       ),
                       ButtonSegment(
                         value: UserRole.provider,
                         label: Text('Service Provider'),
-                        icon: Icon(Icons.handyman),
                       ),
                     ],
                     selected: {role},
@@ -107,7 +88,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     controller: name,
                     decoration: const InputDecoration(
                       labelText: 'Your name',
-                      prefixIcon: Icon(Icons.person_outline),
                     ),
                   ),
 
