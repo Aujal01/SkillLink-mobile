@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'views/splash_view.dart';
+import 'splash_view.dart';
 
 class App extends StatelessWidget {
   const App({super.key});

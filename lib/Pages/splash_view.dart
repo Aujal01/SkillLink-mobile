@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 import 'onboarding_view.dart';
 
@@ -11,40 +9,41 @@ class SplashView extends StatefulWidget {
 }
 
 class _SplashViewState extends State<SplashView> {
-  Timer? _navigationTimer;
-
   @override
   void initState() {
     super.initState();
-    // Auto-navigate to onboarding after 3 seconds
-    _navigationTimer = Timer(const Duration(seconds: 3), () {
-      if (mounted) {
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (context) => const OnboardingView()),
-        );
-      }
-    });
-  }
 
-  @override
-  void dispose() {
-    _navigationTimer?.cancel();
-    super.dispose();
+    // Go to onboarding after 3 seconds
+    Future.delayed(const Duration(seconds: 3), () {
+      if (!mounted) return;
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const OnboardingView(),
+        ),
+      );
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            // APP ICON
             const Icon(
               Icons.connect_without_contact,
               size: 120,
               color: Color.fromARGB(255, 22, 83, 46),
             ),
+
             const SizedBox(height: 24),
+
+            // APP NAME
             const Text(
               'SkillLink',
               style: TextStyle(
@@ -53,7 +52,10 @@ class _SplashViewState extends State<SplashView> {
                 color: Color.fromARGB(255, 22, 83, 46),
               ),
             ),
+
             const SizedBox(height: 8),
+
+            // APP DESCRIPTION
             Text(
               'Kathmandu Peer-to-Peer Marketplace',
               style: TextStyle(

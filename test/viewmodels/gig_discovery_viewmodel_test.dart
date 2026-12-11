@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skill_link/core/network/api_client.dart';
-import 'package:skill_link/repositories/gig_repository.dart';
-import 'package:skill_link/viewmodels/gig_discovery_viewmodel.dart';
+import 'package:skilllink/core/network/api_client.dart';
+import 'package:skilllink/repositories/gig_repository.dart';
+import 'package:skilllink/viewmodels/gig_discovery_viewmodel.dart';
 
 void main() {
   late GigDiscoveryViewModel viewModel;
