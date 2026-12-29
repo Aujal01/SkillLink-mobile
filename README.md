@@ -1,97 +1,27 @@
 # SkillLink App
 
-A campus & neighborhood peer-to-peer service marketplace in Nepal, similar to Kathmandu/Bhaktapur/Lalitpur.
+SkillLink is a simple Flutter marketplace for finding and offering services around Kathmandu Valley.
 
-## Project Structure
+## Run the app
 
-```
-lib/
-├── main.dart                 # App entry point
-├── app.dart                  # MaterialApp configuration
-└── views/
-    ├── splash_view.dart      # Splash screen with auto-navigation
-    ├── onboarding_view.dart  # Multi-page onboarding
-    ├── login_view.dart       # Login form with role toggle
-    ├── signup_view.dart      # Registration form with validation
-    └── dashboard_view.dart   # Placeholder dashboard
-
-pubspec.yaml                 # Flutter dependencies
+```bash
+flutter pub get
+flutter run
 ```
 
-## Setup Instructions
+## Current screens
 
-1. **Install dependencies:**
-   ```bash
-   cd SkillLink
-   flutter pub get
-   ```
+- Splash and onboarding pages introduce the app.
+- Sign in and create account pages include a resident/provider role switch.
+- The dashboard has Home, Explore, Bookings, and Profile tabs.
+- Home and Bookings use sample content for the current prototype.
+- Explore shows service listings and supports search and category filters. It uses the API when available and falls back to sample listings.
 
-2. **Run the app:**
-   ```bash
-   flutter run
-   ```
+## Project folders
 
-## Sprint 1 Features
+- `lib/Pages/` contains the splash, onboarding, login, signup, and dashboard pages.
+- `lib/views/discovery/` contains the service search page.
+- `lib/core/` contains the app theme and API setup.
+- `lib/models/`, `lib/repositories/`, and `lib/viewmodels/` contain the listing and booking data code.
 
-### ✓ Completed
-1. **Splash Page** (`lib/views/splash_view.dart`)
-   - SkillLink branding with logo and tagline
-   - Auto-navigates to Onboarding after 3 seconds
-
-2. **Onboarding Page** (`lib/views/onboarding_view.dart`)
-   - 3 swipeable pages with icons and descriptions
-   - Page indicator dots
-   - Skip button (jumps to Login)
-   - Next button and Get Started on final page
-
-3. **Login Page** (`lib/views/login_view.dart`)
-   - Email and password fields with validation
-   - Password visibility toggle
-   - Role switcher (Service Provider ↔ Resident)
-   - Info banner showing selected role
-   - Forgot Password dialog
-   - Continue with Google button (placeholder)
-   - Sign In navigation to Dashboard
-
-4. **Signup Page** (`lib/views/signup_view.dart`)
-   - Full registration form with validation
-   - Password confirmation
-   - Role toggle with role description
-   - Terms & Conditions text
-   - Sign Up navigation to Dashboard
-
-5. **Dashboard Page** (`lib/views/dashboard_view.dart`)
-   - Placeholder screen with centered text
-
-## App Flow
-
-1. App launches → Splash → Auto-nav to Onboarding
-2. Onboarding → (Skip → Login) | (Next → Next page) | (Get Started → Login)
-3. Login → Dashboard
-4. Login → Signup
-5. Signup → Dashboard
-
-## Styling
-
-- **Theme:** Clean light theme
-- **Backgrounds:** White (`Colors.white`) and light off-white (`Color.fromARGB(255, 245, 247, 250)`)
-- **Primary Color:** Deep forest green (`Color.fromARGB(255, 22, 83, 46)`)
-- **Accent Color:** Blue for role indicators
-- **Font Size:** 32px for titles, 16px for body, 14px for labels
-
-## Code Style Notes
-
-- Uses `StatefulWidget` with `setState` for local state
-- Uses `TextEditingController` for form inputs
-- Uses `Form` widget with `GlobalKey` and `validator`
-- Uses `ScaffoldMessenger` for `SnackBar` feedback
-- Simple, straightforward state management (no BLoC, Riverpod, GetX, etc.)
-
-## Next Steps (Future Sprints)
-
-- Add actual backend integration with API calls
-- Connect to Firebase Authentication
-- Implement dashboard features (discovery, services, messaging)
-- Create service listings and provider profiles
-- Add reviews and ratings system
-- Implement matching/booking functionality
+The app uses the Roboto font through the shared theme and the existing forest green color palette.

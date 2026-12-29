@@ -12,18 +12,11 @@ class DashboardView extends StatefulWidget {
 class _DashboardViewState extends State<DashboardView> {
   int selectedTab = 0;
 
-  List<Widget> get pages => [
-        _HomeTab(onExplore: () => setState(() => selectedTab = 1)),
-        const DiscoveryScreen(),
-        _BookingsTab(),
-        _ProfileTab(),
-      ];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: IndexedStack(index: selectedTab, children: pages),
+        child: _selectedPage(),
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedTab,
@@ -44,6 +37,19 @@ class _DashboardViewState extends State<DashboardView> {
         ],
       ),
     );
+  }
+
+  Widget _selectedPage() {
+    switch (selectedTab) {
+      case 1:
+        return const DiscoveryScreen();
+      case 2:
+        return const _BookingsTab();
+      case 3:
+        return const _ProfileTab();
+      default:
+        return _HomeTab(onExplore: () => setState(() => selectedTab = 1));
+    }
   }
 }
 
