@@ -28,6 +28,12 @@ class _OnboardingViewState extends State<OnboardingView> {
     'Enjoy transparent pricing and verified reviews from our community members.',
   ];
 
+  final List<IconData> icons = [
+    Icons.search_rounded,
+    Icons.people_alt_outlined,
+    Icons.verified_outlined,
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -51,11 +57,21 @@ class _OnboardingViewState extends State<OnboardingView> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
+                        Container(
+                          width: 156,
+                          height: 156,
+                          margin: const EdgeInsets.only(bottom: 34),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEAF3ED),
+                            borderRadius: BorderRadius.circular(42),
+                          ),
+                          child: Icon(icons[index], size: 72, color: mainColor),
+                        ),
                         Text(
                           titles[index],
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 28,
+                            fontSize: 26,
                             fontWeight: FontWeight.bold,
                             color: mainColor,
                           ),
@@ -65,8 +81,9 @@ class _OnboardingViewState extends State<OnboardingView> {
                           descriptions[index],
                           textAlign: TextAlign.center,
                           style: const TextStyle(
-                            fontSize: 16,
-                            color: Colors.grey,
+                            fontSize: 15,
+                            height: 1.5,
+                            color: Color(0xFF68736B),
                           ),
                         ),
                       ],

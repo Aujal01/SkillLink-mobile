@@ -35,25 +35,29 @@ class _SplashViewState extends State<SplashView> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // APP NAME
+            Container(
+              width: 92,
+              height: 92,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: const Color(0xFFEAF3ED),
+                borderRadius: BorderRadius.circular(26),
+              ),
+              child: Image.asset('assets/images/skilllink_logo.png'),
+            ),
+            const SizedBox(height: 20),
             const Text(
               'SkillLink',
               style: TextStyle(
-                fontSize: 32,
+                fontSize: 30,
                 fontWeight: FontWeight.bold,
                 color: AppColors.primary,
               ),
             ),
-
-            const SizedBox(height: 8),
-
-            // APP DESCRIPTION
+            const SizedBox(height: 7),
             Text(
-              'Kathmandu Peer-to-Peer Marketplace',
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.grey[600],
-              ),
+              'Good people. Great local skills.',
+              style: TextStyle(fontSize: 15, color: Colors.grey[600]),
             ),
           ],
         ),

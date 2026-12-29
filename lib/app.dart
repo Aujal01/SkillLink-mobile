@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'Pages/splash_view.dart';
-import 'core/constants/app_colors.dart';
+import 'core/constants/app_theme.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -10,13 +10,7 @@ class App extends StatelessWidget {
     return MaterialApp(
       title: 'SkillLink',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: false,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.primary,
-        ),
-        scaffoldBackgroundColor: Colors.white,
-      ),
+      theme: AppTheme.light,
       home: const SplashView(),
     );
   }
